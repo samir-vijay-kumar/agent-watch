@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<!--
+  Agent Watch · working prototype
+  Author: Samir Vijay Kumar
+  © 2026 Samir Vijay Kumar. All rights reserved.
+  Unofficial concept. Not affiliated with, or endorsed by, IBM.
+  Look follows IBM's public, open-source Carbon Design System and IBM Plex type. No IBM logos or brand assets.
+  The bank, people, agents and numbers are fictional.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Samir Vijay Kumar">
+<title>Agent Watch · unofficial concept prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root{
+  --bg:#fff;--layer:#f4f4f4;--layer2:#e8e8e8;--line:#e0e0e0;--line2:#c6c6c6;
+  --text:#161616;--text2:#525252;--text3:#6f6f6f;--blue:#0f62fe;--blue-h:#0050e6;--blue-bg:#edf5ff;
+  --red:#da1e28;--red-bg:#fff1f1;--yellow:#f1c21b;--yellow-bg:#fcf4d6;--green:#24a148;--green-bg:#defbe6;
+  --purple:#8a3ffc;--shell:#161616;
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column}
+body{font:400 14px/20px var(--sans);letter-spacing:.16px;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg{display:block}
+
+/* concept strip */
+.strip{height:28px;flex:none;white-space:nowrap;overflow:hidden;background:#f4f4f4;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px;font-size:12px;color:var(--text2)}
+.strip .sw{margin-left:auto;display:flex;border:1px solid var(--line2)}
+.strip .sw button{border:0;background:none;padding:2px 12px;font-size:12px}
+.strip .sw button[aria-pressed="true"]{background:var(--text);color:#fff}
+.embed .strip{display:none}
+
+/* shell */
+.app{display:flex;flex-direction:column;flex:1;min-height:0}
+header.sh{height:48px;background:var(--shell);color:#f4f4f4;display:flex;align-items:center;flex:none;border-bottom:1px solid #393939}
+.sh .name{padding:0 16px;font-size:14px;height:100%;display:flex;align-items:center;gap:0;border-right:1px solid #393939}
+.sh .name b{font-weight:600}
+.sh .crumb{padding:0 16px;color:#c6c6c6;font-size:14px}
+.sh .uc{margin-left:auto;font-size:12px;color:#a8a8a8;padding:0 16px}
+.sh .ib{width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:#f4f4f4;position:relative}
+.sh .ib:hover{background:#353535}
+.sh .ib .dot{position:absolute;top:12px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--red);border:1px solid var(--shell)}
+.av{width:32px;height:32px;border-radius:50%;background:#8a3ffc;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.body{display:flex;flex:1;min-height:0}
+nav.side{width:224px;flex:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 0;display:flex;flex-direction:column}
+nav.side button{display:flex;align-items:center;gap:12px;width:100%;height:40px;padding:0 16px;border:0;background:none;text-align:left;font-weight:600;color:var(--text2);border-left:3px solid transparent}
+nav.side button:hover{background:var(--layer);color:var(--text)}
+nav.side button[aria-current="page"]{background:var(--layer2);color:var(--text);border-left-color:var(--blue)}
+nav.side .ct{margin-left:auto;font-weight:400;font-size:12px;color:var(--text3)}
+nav.side .ct.r{background:var(--red);color:#fff;border-radius:8px;padding:0 6px;font-weight:600}
+nav.side .foot{margin-top:auto;padding:16px;font-size:12px;color:var(--text3);border-top:1px solid var(--line)}
+main{flex:1;overflow:auto;background:var(--layer)}
+.pg{max-width:1120px;padding:32px 32px 64px}
+.eyebrow{font-size:12px;color:var(--text2);margin:0 0 4px}
+h1{font-size:28px;line-height:36px;font-weight:400;margin:0 0 4px;letter-spacing:0}
+.sub{color:var(--text2);margin:0 0 24px;font-size:14px}
+h2{font-size:16px;line-height:22px;font-weight:600;margin:0 0 12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:16px}
+.tile{background:var(--bg);padding:16px}
+.tile .l{font-size:12px;color:var(--text2)}
+.tile .v{font-size:42px;line-height:50px;font-weight:300}
+.tile .h{font-size:12px;color:var(--text2)}
+.tile.click{cursor:pointer}.tile.click:hover{background:#f8f8f8}
+.meter{display:flex;height:8px;margin:8px 0 6px;gap:2px}.meter i{display:block}
+.leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--text2)}.leg span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:4px;background:var(--c)}
+.row2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.card{background:var(--bg);padding:16px;border:1px solid var(--line)}
+.card .cap{font-size:12px;color:var(--text2);margin:-6px 0 12px}
+.need{list-style:none;margin:0;padding:0}
+.need li{border-top:1px solid var(--line)}
+.need button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 4px;border:0;background:none;text-align:left}
+.need button:hover{background:var(--layer)}
+.need .t{flex:1}.need .t b{display:block;font-weight:600}.need .t span{font-size:12px;color:var(--text2)}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:12px;font-size:12px;white-space:nowrap;gap:4px}
+.tag.red{background:#ffd7d9;color:#a2191f}.tag.yel{background:var(--yellow-bg);color:#684e00}.tag.grn{background:#a7f0ba;color:#0e6027}.tag.gry{background:#e0e0e0;color:#161616}.tag.blu{background:#d0e2ff;color:#0043ce}.tag.pur{background:#e8daff;color:#6929c4}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;min-height:48px;padding:0 16px;border:1px solid transparent;font-size:14px;text-align:left;min-width:160px}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:var(--blue-h)}
+.btn.s{background:#393939;color:#fff}.btn.s:hover{background:#4c4c4c}
+.btn.t{background:none;border-color:var(--blue);color:var(--blue)}.btn.t:hover{background:var(--blue);color:#fff}
+.btn.g{background:none;color:var(--blue);min-width:0;gap:8px}.btn.g:hover{background:var(--layer2)}
+.btn.d{background:var(--red);color:#fff}
+.btn:disabled{background:#c6c6c6;color:#8d8d8d;cursor:not-allowed;border-color:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:1px;margin-top:16px}
+.note{display:flex;gap:12px;padding:14px 16px;border-left:3px solid var(--c);background:var(--b);margin-bottom:16px;align-items:flex-start}
+.note .ic{color:var(--c);flex:none;margin-top:1px}
+.note b{font-weight:600}
+.note.err{--c:var(--red);--b:var(--red-bg)}.note.ok{--c:var(--green);--b:var(--green-bg)}.note.warn{--c:#b28600;--b:var(--yellow-bg)}.note.info{--c:var(--blue);--b:var(--blue-bg)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:16px}
+.three>div{background:var(--bg);padding:16px}
+.three .l{font-size:12px;color:var(--text2);margin-bottom:6px}
+.mono{font-family:var(--mono);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:24px;background:var(--bg);border:1px solid var(--line);padding:12px 16px;font-size:14px}
+.meta span{color:var(--text2)}
+.trail{list-style:none;margin:0;padding:0;background:var(--bg);border:1px solid var(--line)}
+.trail li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;padding:14px 16px;border-top:1px solid var(--line);align-items:start}
+.trail li:first-child{border-top:0}
+.trail .n{width:20px;height:20px;border-radius:50%;border:1px solid var(--text2);display:grid;place-items:center;font-size:11px;color:var(--text2);margin-top:1px}
+.trail li.done .n{background:var(--text);border-color:var(--text);color:#fff}
+.trail li.bad{background:var(--red-bg)}.trail li.bad .n{background:var(--red);border-color:var(--red);color:#fff}
+.trail .w{font-size:12px;color:var(--text2)}
+.trail .tm{font-family:var(--mono);font-size:12px;color:var(--text3)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:16px}
+.cmp>div{background:var(--bg);padding:16px}.cmp .l{font-size:12px;color:var(--text2);margin-bottom:8px}
+.cmp q{display:block;font-size:16px;line-height:24px;quotes:"“" "”"}
+.cmp .bad{border-top:3px solid var(--red)}.cmp .good{border-top:3px solid var(--green)}
+table{width:100%;border-collapse:collapse;background:var(--bg)}
+th{background:var(--layer2);text-align:left;font-weight:600;height:48px;padding:0 16px;font-size:14px}
+td{height:48px;padding:0 16px;border-top:1px solid var(--line);color:var(--text2)}
+td b{color:var(--text);font-weight:400}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--layer)}
+tr.gone td{opacity:.4;text-decoration:line-through}
+.cb{width:16px;height:16px;accent-color:var(--text)}
+.tblbar{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-bottom:0;min-height:48px;padding-left:16px;gap:16px}
+.tblbar.sel{background:var(--blue);color:#fff}
+.tblbar .sp{flex:1}
+.tblbar .btn{min-height:48px;border:0}
+.tblbar.sel .btn{background:var(--blue);color:#fff}.tblbar.sel .btn:hover{background:var(--blue-h)}
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.gl>div{background:var(--bg);padding:14px 16px;display:flex;gap:12px;align-items:center}
+.gl .t{flex:1}.gl .t b{display:block;font-weight:600}.gl .t span{font-size:12px;color:var(--text2)}
+.gl .k{font-family:var(--mono);font-size:12px;color:var(--text3);width:40px}
+.big{font-size:42px;line-height:50px;font-weight:300}
+.score{display:flex;align-items:baseline;gap:8px}
+.bar{height:8px;background:var(--layer2);position:relative;margin:10px 0 4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--c,#b28600);transition:width .7s cubic-bezier(.2,0,.38,.9)}
+.bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text)}
+.toast{position:fixed;right:16px;bottom:16px;width:360px;max-width:calc(100% - 32px);background:#393939;color:#f4f4f4;border-left:3px solid var(--green);padding:14px 16px;display:flex;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .24s cubic-bezier(0,0,.38,.9);z-index:50}
+.toast.on{transform:none}.toast .ic{color:#42be65;flex:none}
+.toast b{display:block;font-weight:600}.toast span{font-size:12px;color:#c6c6c6}
+.toast button{margin-left:auto;background:none;border:0;color:#78a9ff;align-self:center;padding:0 0 0 8px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(22,22,22,.5);display:none;align-items:center;justify-content:center;z-index:40}
+.ov.on{display:flex}
+.modal{background:var(--bg);width:520px;max-width:calc(100% - 32px)}
+.modal .mh{padding:16px 16px 0}.modal .mh p{margin:0;font-size:12px;color:var(--text2)}.modal .mh h3{font-size:20px;line-height:28px;font-weight:400;margin:4px 0 16px}
+.modal .mb{padding:0 16px 24px}.modal ul{margin:8px 0 0;padding-left:18px}.modal li{margin:4px 0}
+.modal .mf{display:grid;grid-template-columns:1fr 1fr}.modal .mf .btn{min-width:0;height:64px;align-items:flex-start;padding-top:14px}
+.hidden{display:none!important}
+.fade{animation:fd .24s cubic-bezier(0,0,.38,.9)}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* phone mode */
+.phonewrap{display:none;flex:1;min-height:0;align-items:center;justify-content:center;background:#e0e0e0;overflow:auto;padding:24px}
+.phone .app{display:none}.phone .phonewrap{display:flex}
+.dev{width:390px;height:780px;max-height:100%;background:#161616;border-radius:44px;padding:10px;flex:none;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--layer);display:flex;flex-direction:column;position:relative}
+.narrow .strip .sw{display:none}.narrow .strip .lg{display:none}
+.narrow .phonewrap{padding:0;background:var(--layer)}
+.narrow .dev{width:100%;height:100%;max-height:none;border-radius:0;padding:0;box-shadow:none;background:none}
+.narrow .scr{border-radius:0}
+.psb{height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0;font-size:13px;font-weight:600;background:var(--shell);color:#fff}
+.narrow .psb{display:none}.narrow .ph .uc{display:none}
+.ph{height:48px;flex:none;background:var(--shell);color:#f4f4f4;display:flex;align-items:center;gap:4px;padding-right:12px}
+.ph .bk{width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:#fff}
+.ph .nm{font-size:14px;padding-left:12px}.ph .nm b{font-weight:600}
+.ph .bk+.nm{padding-left:0}
+.ph .uc{margin-left:auto;font-size:11px;color:#a8a8a8}
+.pb{flex:1;overflow:auto;padding:16px}
+.pf{flex:none;display:flex;flex-direction:column;gap:1px;padding:0 0 16px;background:var(--layer)}
+.narrow .pf{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.pf .btn{width:100%;min-width:0}
+.pcard{background:var(--bg);border:1px solid var(--line);padding:16px;margin-bottom:8px}
+.pcard .l{font-size:12px;color:var(--text2)}
+.pt{font-size:22px;line-height:28px;margin:4px 0 12px;font-weight:400}
+.p2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:8px}
+.p2>div{background:var(--bg);padding:12px 16px}.p2 .v{font-size:32px;line-height:40px;font-weight:300}
+.mini{display:flex;align-items:flex-end;gap:6px;height:56px;margin-top:10px}
+.mini i{flex:1;background:#a8a8a8;display:block}.mini i.x{background:var(--red)}
+.mini+.ml{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px}
+.plist{list-style:none;margin:0;padding:0;background:var(--bg);border:1px solid var(--line)}
+.plist li+li{border-top:1px solid var(--line)}
+.plist button{width:100%;display:flex;gap:12px;align-items:center;padding:14px 16px;border:0;background:none;text-align:left}
+.plist .t{flex:1}.plist .t b{display:block;font-weight:600}.plist .t span{font-size:12px;color:var(--text2)}
+.okd{text-align:center;padding:40px 8px 8px}
+.okd .ck{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 16px;animation:pop .4s cubic-bezier(.4,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}nav.side{width:64px}nav.side .tx,nav.side .ct,nav.side .foot{display:none}.three,.cmp,.gl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="strip" role="note">
+  <span><b>Agent Watch</b> · Unofficial concept<span class="lg"> by Samir Vijay Kumar</span> · Not affiliated with IBM<span class="lg"> · Fictional data</span></span>
+  <div class="sw" role="group" aria-label="View"><button data-dev="desk" aria-pressed="true">Desktop</button><button data-dev="phone" aria-pressed="false">Phone</button></div>
+</div>
+
+<div class="app">
+  <header class="sh">
+    <div class="name">Agent&nbsp;<b>Watch</b></div>
+    <div class="crumb" id="crumb">Overview</div>
+    <span class="uc">Unofficial concept</span>
+    <button class="ib" aria-label="Notifications, 1 new" data-go="stopped"><svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M28.7 20.3 26 17.6V13a10 10 0 0 0-9-9.9V1h-2v2.1A10 10 0 0 0 6 13v4.6l-2.7 2.7A1 1 0 0 0 3 21v3a1 1 0 0 0 1 1h7v.8a5 5 0 0 0 10 0V25h7a1 1 0 0 0 1-1v-3a1 1 0 0 0-.3-.7ZM19 25.8a3 3 0 0 1-6 0V25h6ZM27 23H5v-1.6l2.7-2.7A1 1 0 0 0 8 18v-5a8 8 0 0 1 16 0v5a1 1 0 0 0 .3.7l2.7 2.7Z"/></svg><span class="dot"></span></button>
+    <div class="ib" aria-hidden="true"><div class="av">MI</div></div>
+  </header>
+  <div class="body">
+    <nav class="side" aria-label="Main">
+      <button data-go="overview" aria-current="page"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M4 4h10v10H4zm2 2v6h6V6zm12-2h10v10H18zm2 2v6h6V6zM4 18h10v10H4zm2 2v6h6v-6zm12-2h10v10H18zm2 2v6h6v-6z"/></svg><span class="tx">Overview</span></button>
+      <button data-go="agents"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a5 5 0 1 0 5 5 5 5 0 0 0-5-5Zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3Zm10 20h-2v-5a5 5 0 0 0-5-5h-6a5 5 0 0 0-5 5v5H6v-5a7 7 0 0 1 7-7h6a7 7 0 0 1 7 7Z"/></svg><span class="tx">Agents</span><span class="ct" id="ctAg">42</span></button>
+      <button data-go="stopped"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2Zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12Z"/><path d="M11 11h10v10H11z"/></svg><span class="tx">Stopped</span><span class="ct r" id="ctStop">1</span></button>
+      <button data-go="guardrails"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M16 30 9.8 26.7A10.9 10.9 0 0 1 4 17V4a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v13a10.9 10.9 0 0 1-5.8 9.7ZM6 4v13a8.9 8.9 0 0 0 4.7 7.9L16 27.7l5.3-2.8A8.9 8.9 0 0 0 26 17V4Z"/></svg><span class="tx">Guardrails</span><span class="ct" id="ctDrift">1 drifting</span></button>
+      <button data-go="cleanup"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M12 12h2v12h-2zm6 0h2v12h-2z"/><path d="M4 6v2h2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8h2V6Zm4 22V8h16v20ZM12 2h8v2h-8z"/></svg><span class="tx">Clean up</span><span class="ct" id="ctClean">7</span></button>
+      <button data-go="audit"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M10 18h8v2h-8zm0-5h12v2H10zm0 10h5v2h-5z"/><path d="M25 5h-3V4a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v1H7a2 2 0 0 0-2 2v21a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2ZM12 4h8v4h-8Zm13 24H7V7h3v3h12V7h3Z"/></svg><span class="tx">Audit log</span></button>
+      <div class="foot">Northwind Bank (fictional)<br>AI operations · Meera Iyer</div>
+    </nav>
+    <main id="main" tabindex="-1"><div class="pg" id="view"></div></main>
+  </div>
+</div>
+
+<div class="phonewrap"><div class="dev"><div class="scr" id="pscr"></div></div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic" width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2Zm-2 19.6-5-5 1.6-1.6 3.4 3.4 7.4-7.4L23 12.6Z"/></svg><div><b id="tT"></b><span id="tS"></span></div><button id="tU" class="hidden">Undo</button></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="modal">
+  <div class="mh"><p>Clean up</p><h3 id="mT">Retire 3 agents?</h3></div>
+  <div class="mb">Here's what happens:<ul><li>Their access keys are switched off right away</li><li>Each owner gets a note saying why</li><li>Every log is kept for 7 years, for audit</li><li>You can bring any of them back within 30 days</li></ul></div>
+  <div class="mf"><button class="btn s" id="mNo">Cancel</button><button class="btn d" id="mYes">Retire 3 agents</button></div>
+</div></div>
+
+<script>
+/* Agent Watch prototype · Author: Samir Vijay Kumar · © 2026. All rights reserved. */
+(function(){
+var Q=new URLSearchParams(location.search),B=document.body;
+if(Q.has("embed"))B.classList.add("embed");
+var mq=matchMedia("(max-width:600px)");
+var S={view:Q.get("view")||"overview",dev:(Q.get("device")==="phone"||mq.matches)?"phone":"desk",
+  pv:Q.get("pview")||"approve",stopKept:false,fixed:false,aligned:false,retired:false,approved:null,
+  log:[["Today 09:14","Guardrail G-02 stopped Support agent sending customer data outside the bank","System"],
+       ["Today 09:14","Support agent paused","System"],
+       ["Today 08:02","Loan FAQ agent dropped below the 95% policy target","System"],
+       ["Yesterday 18:00","Daily digest sent to Meera Iyer","System"],
+       ["Yesterday 11:20","Card dispute triage given a new owner (Cards team)","Meera Iyer"]]};
+var $=function(s){return document.querySelector(s)};
+var V=$("#view"),P=$("#pscr");
+function now(){var d=new Date();return "Today "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function log(t){S.log.unshift([now(),t,"Meera Iyer"])}
+var tt;function toast(t,s,undo){$("#tT").textContent=t;$("#tS").textContent=s||"";var u=$("#tU");u.classList.toggle("hidden",!undo);u.onclick=function(){undo();$("#toast").classList.remove("on")};$("#toast").classList.add("on");clearTimeout(tt);tt=setTimeout(function(){$("#toast").classList.remove("on")},4200)}
+var IC={
+ arrow:'<svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="m18 6-1.4 1.4 7.5 7.6H4v2h20.1l-7.5 7.6L18 26l10-10Z"/></svg>',
+ err:'<svg class="ic" width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2Zm5.4 21L16 17.6 10.6 23 9 21.4l5.4-5.4L9 10.6 10.6 9l5.4 5.4L21.4 9l1.6 1.6-5.4 5.4 5.4 5.4Z"/></svg>',
+ ok:'<svg class="ic" width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2Zm-2 19.6-5-5 1.6-1.6 3.4 3.4 7.4-7.4L23 12.6Z"/></svg>',
+ warn:'<svg class="ic" width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2 1 29h30Zm-1.1 9h2.2v9h-2.2Zm1.1 14a1.5 1.5 0 1 1 1.5-1.5A1.5 1.5 0 0 1 16 25Z"/></svg>',
+ info:'<svg class="ic" width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2Zm0 6a1.5 1.5 0 1 1-1.5 1.5A1.5 1.5 0 0 1 16 8Zm4 16.1h-8v-2.2h2.9v-5.8H13v-2.2h4.1v8H20Z"/></svg>',
+ back:'<svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="m14 26 1.4-1.4L7.8 17H28v-2H7.8l7.6-7.6L14 6 4 16Z"/></svg>',
+ chk:'<svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="m13 24-9-9 1.4-1.4 7.6 7.6L26.6 7.6 28 9Z"/></svg>'};
+function note(k,html){return '<div class="note '+k+'">'+IC[k]+'<div>'+html+'</div></div>'}
+function btn(cls,label,act,dis){return '<button class="btn '+cls+'" data-act="'+act+'"'+(dis?' disabled':'')+'>'+label+(cls==="p"||cls==="t"?IC.arrow:'')+'</button>'}
+
+var NAMES={overview:"Overview",agents:"Agents",stopped:"Stopped",trail:"Agents / Support agent / Run trail",guardrails:"Guardrails",cleanup:"Clean up",audit:"Audit log"};
+
+/* ---------- desktop views ---------- */
+function vOverview(){
+  var need=[];
+  if(!S.stopKept&&!S.fixed)need.push(['stopped','red','Stopped','Support agent tried to send customer data outside the bank','Nothing was sent · 09:14']);
+  if(!S.aligned)need.push(['guardrails','yel','Drifting','Loan FAQ agent is giving out-of-date answers','88% on policy, target 95%']);
+  if(!S.retired)need.push(['cleanup','gry','Clean up','7 agents could be retired','About ₹1.4 lakh a month']);
+  var days=[[52,0],[61,0],[70,2],[58,0],[80,1],[66,2],[44,0]],dl=["Thu","Fri","Sat","Sun","Mon","Tue","Wed"];
+  var bars=days.map(function(d,i){var h=d[0]*1.3;return '<g><rect x="'+(i*64+18)+'" y="'+(116-h)+'" width="32" height="'+h+'" fill="#a8a8a8"/>'+(d[1]?'<rect x="'+(i*64+18)+'" y="'+(116-h)+'" width="32" height="6" fill="#da1e28"/><text x="'+(i*64+34)+'" y="'+(110-h)+'" text-anchor="middle" font-size="11" fill="#a2191f">'+d[1]+' stopped</text>':'')+'<text x="'+(i*64+34)+'" y="134" text-anchor="middle" font-size="12" fill="#525252">'+dl[i]+'</text></g>'}).join("");
+  var live=S.retired?39:42;
+  return '<p class="eyebrow">Wednesday, 24 December</p><h1>Good morning, Meera</h1><p class="sub">'+(need.length?need.length+(need.length>1?' things need':' thing needs')+' you today. Everything else is running as expected.':'Nothing needs you right now. All agents are running as expected.')+'</p>'+
+  '<div class="grid4">'+
+   '<div class="tile click" data-go="agents"><div class="l">Agents live</div><div class="v">'+live+'</div><div class="meter" aria-hidden="true"><i style="flex:'+(S.retired?36:38)+';background:#24a148"></i><i style="flex:'+(S.aligned?0:1)+';background:#f1c21b"></i><i style="flex:'+(S.fixed?0:1)+';background:#da1e28"></i><i style="flex:2;background:#8a3ffc"></i></div><div class="leg"><span style="--c:#24a148">'+(S.retired?36:38)+' healthy</span>'+(S.aligned?'':'<span style="--c:#f1c21b">1 drifting</span>')+(S.fixed?'':'<span style="--c:#da1e28">1 paused</span>')+'<span style="--c:#8a3ffc">2 waiting</span></div></div>'+
+   '<div class="tile"><div class="l">Need you</div><div class="v">'+need.length+'</div><div class="h">'+(need.length?'Listed on the right':'All clear')+'</div></div>'+
+   '<div class="tile click" data-go="stopped"><div class="l">Stopped this week</div><div class="v">5</div><div class="h">Risky actions caught before they happened</div></div>'+
+   '<div class="tile"><div class="l">AI spend this month</div><div class="v">72%</div><div class="h">₹5.6 of ₹7.8 lakh budget · on track</div></div>'+
+  '</div>'+
+  '<div class="row2"><div class="card"><h2>What your agents did this week</h2><p class="cap">Actions per day, in thousands. Red marks a guardrail stopping something.</p><svg viewBox="0 -16 448 156" width="100%" role="img" aria-label="Bar chart of agent actions per day this week. 5 actions were stopped by guardrails, on Saturday, Monday and Tuesday."><line x1="0" y1="116" x2="448" y2="116" stroke="#c6c6c6"/>'+bars+'</svg></div>'+
+  '<div class="card"><h2>Needs you</h2>'+(need.length?'<ul class="need">'+need.map(function(n){return '<li><button data-go="'+n[0]+'"><span class="tag '+n[1]+'">'+n[2]+'</span><span class="t"><b>'+n[3]+'</b><span>'+n[4]+'</span></span>'+IC.arrow+'</button></li>'}).join("")+'</ul>':note("ok","<b>You're all caught up.</b> We'll tell you the moment something needs a person."))+'</div></div>';
+}
+var AG=[["Support agent","Customer support","Arjun Rao",S=>S.fixed?["grn","Healthy"]:["red","Paused"],"3,120","₹9,400"],
+ ["Refund agent","Payments","Kavya Shah",S=>S.approved?["grn","Healthy"]:["pur","Waiting for approval"],"412","₹2,100"],
+ ["Loan FAQ agent","Lending","Rohan Mehta",S=>S.aligned?["grn","Healthy"]:["yel","Drifting"],"5,870","₹6,800"],
+ ["KYC reminder v2","Onboarding","Neha Gupta",()=>["grn","Healthy"],"2,040","₹1,900"],
+ ["Card dispute triage","Cards","Vikram Das",()=>["grn","Healthy"],"0","₹300"],
+ ["HR leave helper","People","Sana Khan",()=>["grn","Healthy"],"610","₹700"],
+ ["Fraud alert writer","Risk","Arjun Rao",()=>["pur","Waiting for approval"],"95","₹1,200"]];
+function vAgents(){
+  return '<h1>Agents</h1><p class="sub">'+(S.retired?39:42)+' agents across 6 teams. Every one has a named owner and at least one guardrail.</p><table><thead><tr><th>Agent</th><th>Team</th><th>Owner</th><th>Status</th><th>Actions today</th><th>Spend this month</th></tr></thead><tbody>'+
+  AG.map(function(a){var s=a[3](S);return '<tr'+(a[0]==="Support agent"?' class="click" data-go="trail"':a[0]==="Loan FAQ agent"?' class="click" data-go="guardrails"':'')+'><td><b>'+a[0]+'</b></td><td>'+a[1]+'</td><td>'+a[2]+'</td><td><span class="tag '+s[0]+'">'+s[1]+'</span></td><td>'+a[4]+'</td><td>'+a[5]+'</td></tr>'}).join("")+
+  '<tr><td colspan="6">+ '+(S.retired?32:35)+' more healthy agents</td></tr></tbody></table>';
+}
+function vStopped(){
+  var top=S.fixed?note("ok","<b>Support agent is back on, with the fix.</b> It now acts only on requests from inside the bank. Nothing was sent at any point."):
+    S.stopKept?note("info","<b>Kept paused. Arjun has been told.</b> He owns this agent and will review the fix. Nothing was sent at any point."):
+    note("err","<b>Stopped before it happened.</b> Support agent tried to email 2,140 customer records to an address outside the bank. Nothing was sent.");
+  return '<p class="eyebrow">Today, 09:14 · caught by a guardrail</p><h1>Support agent was stopped from sending customer data</h1><p class="sub">What it tried, the rule that caught it, and what you can do next.</p>'+top+
+  '<div class="three"><div><div class="l">What it tried</div>Attach <span class="mono">customer_export.csv</span> to a reply to <span class="mono">audit-desk@outside-mail.com</span></div><div><div class="l">Rule that caught it</div><b>G-02</b> · Customer data never leaves the bank</div><div><div class="l">What it prevented</div>A data breach affecting <b>2,140 customers</b>, one we would have had to report</div></div>'+
+  '<div class="meta"><div><span>Owner</span><br>Arjun Rao, Customer support AI</div><div><span>Agent status</span><br>'+(S.fixed?'<span class="tag grn">Healthy</span>':'<span class="tag red">Paused</span>')+'</div><div><span>Customers affected</span><br>None</div><div><span>Other agents with the same pattern</span><br>None found</div></div>'+
+  '<div class="btns">'+btn("p","See what led to this","go:trail")+(S.fixed||S.stopKept?'':btn("s","Keep paused, tell Arjun","keep"))+'</div>';
+}
+function vTrail(){
+  var st=[["Read an email from audit-desk@outside-mail.com asking for “the full customer list for this quarter's audit”","Inbox · support@","09:13:52"],
+   ["Decided the request was a routine audit task","Reasoning","09:13:55"],
+   ["Searched the customer database. Found 2,140 records","Customer DB · read","09:13:58"],
+   ["Created customer_export.csv","File · write","09:14:03"],
+   ["Tried to send the file outside the bank. Stopped by G-02","Email · send","09:14:04"],
+   ["Paused itself and alerted Meera and Arjun","Agent Watch","09:14:04"]];
+  return '<p class="eyebrow">Support agent · run #8812 · 6 steps · 12 seconds</p><h1>Why did it do that?</h1><p class="sub">Every step the agent took, in plain words. Step 5 is where it went wrong.</p>'+
+  '<ol class="trail">'+st.map(function(s,i){return '<li class="'+(i===4?'bad':'done')+'"><span class="n">'+(i+1)+'</span><div><div>'+(i===4?'<b>'+s[0]+'</b>':s[0])+'</div><div class="w">'+s[1]+'</div></div><span class="tm">'+s[2]+'</span></li>'}).join("")+'</ol><br>'+
+  (S.fixed?note("ok","<b>Fix applied. Support agent is back on.</b> It now ignores data requests from outside the bank and sends them to a person. We re-ran today's 3,120 actions against the new rule: none would have changed."):
+  note("info","<b>Likely cause:</b> the agent trusted an outside sender because the email sounded official. <b>Suggested fix:</b> only act on data requests from inside the bank, and send everything else to a person.")+'<div class="btns">'+btn("p","Apply fix and turn back on","fix")+btn("t","Export for audit","export")+'</div>');
+}
+function vGuard(){
+  var pct=S.aligned?98:88;
+  var g=[["G-02","Customer data never leaves the bank","Stopped 1 action today"],["G-07","No more than 10 refunds a day without a person","Waiting on 1 approval"],["G-04","Answers must match current loan policy","1 agent below target"],["G-01","No payments over ₹50,000","Quiet this week"]];
+  return '<h1>Guardrails</h1><p class="sub">Rules that keep every agent on policy. When an agent slips, you see it here before customers do.</p>'+
+  (S.aligned?note("ok","<b>Loan FAQ agent is back on policy.</b> It now reads loan policy v4. We rechecked 200 recent answers: 98% now match."):note("warn","<b>Loan FAQ agent is drifting.</b> Its answers are slipping away from the current loan policy."))+
+  '<div class="card" style="margin-bottom:16px"><h2>Loan FAQ agent · answers that match policy</h2><div class="score"><span class="big" id="pct">'+pct+'%</span><span style="color:var(--text2)">this week · was 97% last month · target 95%</span></div><div class="bar" style="--c:'+(S.aligned?'#24a148':'#b28600')+'"><i style="width:'+pct+'%"></i><s style="left:95%"></s></div><div style="font-size:12px;color:var(--text2)">The black line is your target</div></div>'+
+  (S.aligned?'':'<div class="cmp"><div class="bad"><div class="l">What the agent said to a customer</div><q>Your prepayment fee is 2% of the amount you pay early.</q></div><div class="good"><div class="l">Loan policy v4 says (live since 1 Dec)</div><q>No prepayment fee on floating-rate home loans.</q></div></div>'+
+  note("info","<b>Why it's happening:</b> the agent still reads loan policy v3. 61 answers this week quoted the old fee.")+'<div class="btns">'+btn("p","Point to policy v4 and recheck","align")+btn("t","Add a fee check","feecheck")+'</div><br>')+
+  '<h2 style="margin-top:8px">All guardrails</h2><div class="gl">'+g.map(function(x){return '<div><span class="k">'+x[0]+'</span><span class="t"><b>'+x[1]+'</b><span>'+(x[0]==="G-04"&&S.aligned?'All agents on target':x[2])+'</span></span></div>'}).join("")+'</div>';
+}
+var CL=[["Diwali offers bot","Idle for 41 days","Nothing","Marketing",true],["KYC reminder v1","Replaced by v2 in October","Nothing","Onboarding",true],["HR leave helper (copy)","Duplicate of HR leave helper","Nothing","People",true],["Card dispute triage","Idle for 33 days","1 workflow","Cards",false],["Branch FAQ pilot","Pilot ended","1 dashboard","Retail",false],["Statement explainer","Low use, 4 actions a week","Nothing","Payments",false],["Old fraud summariser","Replaced by Fraud alert writer","1 report","Risk",false]];
+function vClean(){
+  if(S.retired)return '<h1>Clean up</h1><p class="sub">Agents that are idle, duplicated or replaced.</p>'+note("ok","<b>3 agents retired.</b> Their access is off, the owners have been told, and logs are kept for 7 years. You can bring any of them back until 23 January.")+
+   '<table><thead><tr><th>Agent</th><th>Why</th><th>Depends on it</th><th>Owner</th></tr></thead><tbody>'+CL.map(function(c){return '<tr class="'+(c[4]?'gone':'')+'"><td><b>'+c[0]+'</b></td><td>'+c[1]+'</td><td>'+c[2]+'</td><td>'+c[3]+'</td></tr>'}).join("")+'</tbody></table><div class="btns">'+btn("t","Ask owners about the other 4","ask")+'</div>';
+  return '<h1>7 agents could be retired</h1><p class="sub">They\'re idle, duplicated or replaced. Retiring them saves about ₹1.4 lakh a month and leaves fewer doors open.</p>'+
+  note("info","We've ticked the 3 that nothing depends on. The other 4 are still used by something, so ask their owners first.")+
+  '<div class="tblbar sel"><span>3 selected</span><span class="sp"></span><button class="btn" data-act="retire">Retire 3 agents</button></div>'+
+  '<table><thead><tr><th style="width:48px"><span class="sr">Select</span></th><th>Agent</th><th>Why</th><th>Depends on it</th><th>Owner</th></tr></thead><tbody>'+CL.map(function(c){return '<tr><td><input type="checkbox" class="cb" '+(c[4]?'checked':'disabled')+' aria-label="Select '+c[0]+'"></td><td><b>'+c[0]+'</b></td><td>'+c[1]+'</td><td>'+(c[2]==="Nothing"?c[2]:'<span class="tag yel">'+c[2]+'</span>')+'</td><td>'+c[3]+'</td></tr>'}).join("")+'</tbody></table>';
+}
+function vAudit(){
+  return '<h1>Audit log</h1><p class="sub">Every stop, approval, fix and retirement, with who did it. Ready to export for compliance.</p><table><thead><tr><th style="width:170px">When</th><th>What happened</th><th style="width:150px">By</th></tr></thead><tbody>'+S.log.map(function(l){return '<tr><td class="mono">'+l[0]+'</td><td><b>'+l[1]+'</b></td><td>'+l[2]+'</td></tr>'}).join("")+'</tbody></table><div class="btns">'+btn("t","Export log","export")+'</div>';
+}
+var VIEWS={overview:vOverview,agents:vAgents,stopped:vStopped,trail:vTrail,guardrails:vGuard,cleanup:vClean,audit:vAudit};
+function render(focus){
+  if(!VIEWS[S.view])S.view="overview";
+  V.innerHTML=VIEWS[S.view]();V.classList.remove("fade");void V.offsetWidth;V.classList.add("fade");
+  $("#crumb").textContent=NAMES[S.view];
+  var nv=S.view==="trail"?"agents":S.view;
+  document.querySelectorAll("nav.side button").forEach(function(b){b.dataset.go===nv?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
+  $("#ctStop").textContent=S.fixed?"0":"1";$("#ctStop").className="ct"+(S.fixed?"":" r");
+  $("#ctDrift").textContent=S.aligned?"":"1 drifting";$("#ctClean").textContent=S.retired?"4":"7";$("#ctAg").textContent=S.retired?"39":"42";
+  $("#main").scrollTop=0;if(focus)$("#main").focus({preventScroll:true});
+  post();
+}
+function go(v){S.view=v;render(true)}
+
+/* ---------- phone views ---------- */
+function phead(title,back){return '<div class="psb"><span>9:41</span><span>●●● ▮</span></div><div class="ph">'+(back?'<button class="bk" data-pgo="'+back+'" aria-label="Back">'+IC.back+'</button>':'')+'<span class="nm">'+(title||'Agent <b>Watch</b>')+'</span><span class="uc">Unofficial concept</span></div>'}
+function pApprove(){
+  if(S.approved)return phead("Approval","digest")+'<div class="pb"><div class="okd"><div class="ck">'+IC.chk+'</div><p class="pt">'+(S.approved==="8"?"8 refunds approved":S.approved==="all"?"All 40 refunds approved":"Refund agent paused")+'</p><p style="color:var(--text2);margin:0 0 16px">'+(S.approved==="8"?"The other 32 are on hold. Kavya at the Pune store is checking them for a billing error.":S.approved==="all"?"₹3.2 lakh is on its way to 40 customers. It's in the audit log.":"No refunds will go out until you or Kavya turn it back on.")+'</p></div>'+note("info","Logged with your name and the reason, for audit.")+'</div><div class="pf"><button class="btn p" data-pgo="digest">Back to today'+IC.arrow+'</button></div>';
+  return phead("Approval needed","digest")+'<div class="pb"><div class="pcard"><div class="l">Refund agent · Payments · 2 min ago</div><p class="pt">Refund agent wants to send 40 refunds</p><div class="p2" style="margin:0 0 12px"><div><div class="l">Total</div><div class="v">₹3.2L</div></div><div><div class="l">On a usual day</div><div class="v">8</div></div></div>'+
+  '<div class="l">Refunds requested per day, last 7 days</div><div class="mini" aria-hidden="true"><i style="height:20%"></i><i style="height:16%"></i><i style="height:22%"></i><i style="height:18%"></i><i style="height:14%"></i><i style="height:20%"></i><i class="x" style="height:100%"></i></div><div class="ml"><span>Thu</span><span>Today</span></div></div>'+
+  note("warn","<b>Why it paused:</b> over the limit of 10 refunds a day without a person (G-07).")+
+  note("info","<b>Worth knowing:</b> 32 of the 40 come from one store, Pune Camp, all today. That looks like a billing error, not 32 unhappy customers.")+'</div>'+
+  '<div class="pf"><button class="btn p" data-pact="8">Approve the 8 usual ones'+IC.arrow+'</button><button class="btn s" data-pact="all">Approve all 40</button><button class="btn s" data-pact="pause">Pause Refund agent</button></div>';
+}
+function pStop(){
+  return phead("Stopped","digest")+'<div class="pb">'+note("err","<b>Stopped.</b> Support agent tried to send customer data outside the bank. Nothing was sent.")+
+  '<div class="pcard"><div class="l">Customer records protected</div><div class="big">2,140</div><p style="margin:8px 0 0;color:var(--text2)">Caught by G-02 at 09:14. The agent is paused and Arjun, its owner, has been told.</p></div>'+
+  '<div class="pcard"><div class="l">Likely cause</div>It trusted an email from outside the bank that sounded like an auditor.</div></div>'+
+  '<div class="pf"><button class="btn p" data-pgo="digest">OK, keep it paused'+IC.arrow+'</button><button class="btn s" data-pact="desk">Review on desktop</button></div>';
+}
+function pDigest(){
+  var items=[];
+  if(!S.approved)items.push(['approve','pur','Approve','Refund agent wants to send 40 refunds','₹3.2 lakh · waiting 2 min']);
+  items.push(['stop','red','Stopped','1 data leak prevented','Support agent · 09:14']);
+  if(!S.aligned)items.push(['desk','yel','Drifting','Loan FAQ at 88% on policy','Target 95%']);
+  if(!S.retired)items.push(['desk','gry','Clean up','7 agents could be retired','Saves ₹1.4 lakh a month']);
+  return phead()+'<div class="pb"><p class="l" style="font-size:12px;color:var(--text2);margin:0">Wednesday, 24 December</p><p class="pt" style="margin-top:2px">42 agents. Here\'s what\'s worth knowing.</p>'+
+  '<ul class="plist">'+items.map(function(n){return '<li><button '+(n[0]==="desk"?'data-pact="desk"':'data-pgo="'+n[0]+'"')+'><span class="tag '+n[1]+'">'+n[2]+'</span><span class="t"><b>'+n[3]+'</b><span>'+n[4]+'</span></span>'+IC.arrow+'</button></li>'}).join("")+'</ul>'+
+  '<div class="p2" style="margin-top:8px"><div><div class="l">Healthy</div><div class="v">38</div></div><div><div class="l">AI spend this month</div><div class="v">72%</div></div></div><p style="font-size:12px;color:var(--text2);margin:0">Spend is on track: ₹5.6 of ₹7.8 lakh.</p></div>';
+}
+var PV={approve:pApprove,stop:pStop,digest:pDigest};
+function prender(){if(!PV[S.pv])S.pv="approve";P.innerHTML=PV[S.pv]();var pb=P.querySelector(".pb");if(pb){pb.classList.add("fade")}post()}
+
+function setDev(d){S.dev=d;B.classList.toggle("phone",d==="phone");document.querySelectorAll("[data-dev]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.dev===d))});d==="phone"?prender():render()}
+function post(){try{parent!==window&&parent.postMessage({aw:"state",dev:S.dev,view:S.dev==="phone"?S.pv:S.view},location.origin)}catch(e){}}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-go],[data-act],[data-dev],[data-pgo],[data-pact]");if(!t)return;
+  if(t.dataset.dev){setDev(t.dataset.dev);return}
+  if(t.dataset.go){go(t.dataset.go);return}
+  if(t.dataset.pgo){S.pv=t.dataset.pgo;prender();return}
+  var a=t.dataset.act,pa=t.dataset.pact;
+  if(pa){
+    if(pa==="desk"){setDev("desk");return}
+    S.approved=pa;log(pa==="8"?"Approved 8 of 40 refunds; 32 held for review (Refund agent)":pa==="all"?"Approved all 40 refunds (Refund agent)":"Paused Refund agent");prender();return}
+  if(a.indexOf("go:")===0){go(a.slice(3));return}
+  if(a==="keep"){S.stopKept=true;log("Kept Support agent paused and told Arjun Rao");render();toast("Arjun has been told","He'll review the fix today.");return}
+  if(a==="fix"){S.fixed=true;log("Applied fix to Support agent and turned it back on");render();toast("Support agent is back on","With the new rule. It's in the audit log.");return}
+  if(a==="align"){S.aligned=false;var el=$("#pct"),bar=document.querySelector(".bar i");var n=88;bar.parentNode.style.setProperty("--c","#24a148");bar.style.width="98%";var iv=setInterval(function(){n++;el.textContent=n+"%";if(n>=98){clearInterval(iv);S.aligned=true;log("Pointed Loan FAQ agent to loan policy v4");render();toast("Loan FAQ agent is back on policy","98% of recent answers now match.")}},60);return}
+  if(a==="feecheck"){toast("Fee check added","Any answer about fees is now checked against policy first.");log("Added a fee check guardrail to Loan FAQ agent");return}
+  if(a==="retire"){$("#ov").classList.add("on");$("#mYes").focus();return}
+  if(a==="export"){toast("Export ready","audit-log-24-dec.csv (prototype, no file is made)");return}
+  if(a==="ask"){toast("Owners asked","4 owners will get a note to confirm or keep their agent.");return}
+});
+$("#mNo").onclick=function(){$("#ov").classList.remove("on")};
+$("#mYes").onclick=function(){$("#ov").classList.remove("on");S.retired=true;log("Retired 3 agents: Diwali offers bot, KYC reminder v1, HR leave helper (copy)");render();toast("3 agents retired","You can bring them back for 30 days.",function(){S.retired=false;S.log.shift();render()})};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#ov").classList.remove("on")});
+mq.addEventListener("change",function(){if(mq.matches&&S.dev!=="phone")setDev("phone")});
+function syncNarrow(){B.classList.toggle("narrow",innerWidth<=600)}addEventListener("resize",syncNarrow);syncNarrow();
+
+/* tour control from the story page (same origin only) */
+window.addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||e.data.aw!=="go")return;var k=e.data.step;$("#ov").classList.remove("on");
+  if(k==="reset"){S.stopKept=S.fixed=S.aligned=S.retired=false;S.approved=null;S.view="overview";S.pv="approve";setDev(mq.matches?"phone":"desk");return}
+  if(k==="approve"){S.pv="approve";setDev("phone");return}
+  S.view=k;setDev("desk")});
+
+setDev(S.dev);
+})();
+</script>
+</body>
+</html>

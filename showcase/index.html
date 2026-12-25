@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!--
+  Agent Watch · showcase page
+  Author: Samir Vijay Kumar
+  © 2026 Samir Vijay Kumar. All rights reserved.
+  Unofficial concept. Not affiliated with, or endorsed by, IBM.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Watch · an unofficial AI oversight concept by Samir Vijay Kumar</title>
+<meta name="description" content="One calm place to see every AI agent in a company, stop the risky ones before harm is done, keep them on policy and retire the ones nobody needs. Unofficial concept by Samir Vijay Kumar, not affiliated with IBM.">
+<meta name="author" content="Samir Vijay Kumar">
+<meta property="og:title" content="Agent Watch">
+<meta property="og:description" content="An unofficial AI agent oversight concept by Samir Vijay Kumar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2329292B'/%3E%3Ctext x='16' y='23.5' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-size='22' font-weight='700' fill='%23FAF7F2'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#FAF7F2;--sand:#F2ECE3;--ink:#29292B;--muted:#6B645C;--line:#D9CFC1;--accent:#0F62FE;--serif:"Fraunces",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 var(--sans)}
+p{margin:0 0 22px}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:99}
+header.top{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px}
+.brand{font-family:var(--serif);font-size:19px;text-decoration:none}
+.top nav{display:flex;gap:20px;margin-left:auto;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--muted)}.top nav a:hover{color:var(--ink)}
+.cta{background:var(--ink);color:var(--paper);text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;align-items:center;padding:56px 24px 72px}
+.hero .stage{grid-column:1/-1;margin-top:24px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pills span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);background:#fff}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,68px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em}
+.promise{font-size:20px;line-height:1.5;margin:0 0 18px;max-width:34em}
+.unoff{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:0 0 10px}
+.role{font-size:14px;color:var(--muted);margin:0 0 28px}
+.tour h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.tour ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tour button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px;line-height:1.5;font:inherit;cursor:pointer;color:var(--ink)}
+.tour button:hover,.tour button[aria-current="true"]{border-color:var(--ink)}
+.tour button b{font-family:var(--serif);font-size:34px;line-height:.9;min-width:30px;align-self:flex-start;padding-top:2px}
+.tour button span{display:block;font-size:13px;color:var(--muted)}
+.tour .row2{display:flex;gap:16px;margin-top:14px;font-size:14px;font-weight:600}
+.tour .row2 button{all:unset;cursor:pointer;text-decoration:underline}
+.stage{position:relative;justify-self:center}
+.stage{width:100%}
+.screen{background:#1d1d1f;border-radius:14px;padding:10px;box-shadow:0 30px 60px -24px rgba(41,41,43,.45)}
+.screen .vp{position:relative;width:100%;aspect-ratio:1280/800;overflow:hidden;border-radius:6px;background:#f4f4f4}
+.screen iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0}
+.hint{font-size:13px;color:var(--muted);margin:12px 0 0}
+.poster{display:none}
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.kicker{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+h2.st{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 24px;max-width:22em}
+.lead{font-size:18px;max-width:40em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:32px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat b{font-family:var(--serif);font-size:30px;display:block;line-height:1.1;margin-bottom:8px}
+.stat p{margin:0;font-size:14px;color:var(--muted)}
+.src{font-size:13px;color:var(--muted)}.src a{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 6px}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card ul{margin:0;padding-left:18px}.card li{margin:8px 0}
+.ps{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);line-height:1.35;margin:0 0 28px;max-width:30em}
+.hmw{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:h}
+.hmw div{border-top:2px solid var(--ink);padding-top:12px}
+.hmw div::before{counter-increment:h;content:"How might we · " counter(h);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;font-weight:600}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;padding:40px 0}
+.feat>img{grid-column:1/-1;width:100%}
+.feat>div{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.feat>div>.num,.feat>div>h3{grid-column:1}
+.feat>div>p:not(.num){grid-column:2}
+.feat>div>h3{grid-row:2/5;align-self:start}
+.feat.ph{grid-template-columns:300px 1fr;align-items:center}
+.feat.ph>img{grid-column:1}
+.feat.ph>div{grid-column:2;display:block}
+.feat+.feat{border-top:1px dashed var(--line)}
+.feat img{border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(41,41,43,.5)}
+.feat h3{font-family:var(--serif);font-weight:600;font-size:26px;margin:0 0 10px}
+.feat .num{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+.feat p{margin:0 0 16px;max-width:34em}
+.feat .why{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px}
+.shots.p3 img{border-radius:18px}
+.shots figure{margin:0}.shots img{border-radius:8px;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.wide{margin-top:28px;border-radius:12px;border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+.ai{font-size:14px;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+footer{background:var(--ink);color:var(--paper);padding:56px 0 40px;margin-top:40px}
+footer .closing{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);margin:0 0 24px}
+footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+footer .links a{border:1px solid rgba(250,247,242,.4);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:14px}
+footer .links a:first-child{background:var(--paper);color:var(--ink)}
+footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top:4px}
+@media(max-width:1020px){.hero{grid-template-columns:1fr;align-items:start}.feat>div{display:block}.feat.ph{grid-template-columns:1fr;gap:20px}.feat.ph>img{max-width:300px}.feat.ph>div{grid-column:1}.top nav{display:none}.top .cta{margin-left:auto}}
+@media(max-width:860px){
+  .screen,.hint,.tour{display:none}
+  .poster{display:block;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+  .poster img{filter:blur(1.5px) brightness(.92);max-width:100%}
+  .poster a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:rgba(250,247,242,.35)}
+  .poster a b{background:var(--ink);color:var(--paper);padding:14px 26px;border-radius:999px;font-size:16px}
+  .poster a span{font-size:13px;font-weight:600;background:rgba(250,247,242,.9);padding:2px 10px;border-radius:99px}
+  .stats,.grid2,.hmw,.steps{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}.shots.p3{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:52px 0}
+}
+@media(max-width:700px){.hero{padding:32px 20px 48px;gap:20px}.wrap{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:600px){.poster img{max-width:340px;margin:0 auto}}
+.stat b{font-size:34px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#prototype">Samir Vijay Kumar</a>
+  <nav aria-label="Page"><a href="#prototype">Prototype</a><a href="#why">Story</a><a href="#solution">Solution</a><a href="#process">Process</a><a href="#next">Next</a></nav>
+  <a class="cta" href="#contact">Let's talk</a>
+</div></header>
+
+<main id="main">
+<section class="hero wrap" id="prototype" aria-labelledby="t">
+  <div>
+    <div class="pills"><span>Product design</span><span>Enterprise AI</span><span>Working prototype</span></div>
+    <h1 id="t">Agent Watch</h1>
+    <p class="promise">One calm place to see every AI agent at work. Stop the risky ones before harm is done, keep them on policy, and retire the ones nobody needs.</p>
+    <p class="unoff">An unofficial concept, designed in the style of IBM's open-source Carbon Design System</p>
+    <p class="role">Concept, design and prototype by Samir Vijay Kumar · Dec 2026</p>
+  </div>
+    <div class="tour">
+      <h2>Try it in 5 steps</h2>
+      <ol>
+        <li><button data-step="overview"><b>1</b><div>Is anything wrong?<span>Every agent on one page: 4 numbers, 1 chart, 1 short list</span></div></button></li>
+        <li><button data-step="stopped"><b>2</b><div>A breach that didn't happen<span>See what an agent tried, the rule that caught it, and why</span></div></button></li>
+        <li><button data-step="guardrails"><b>3</b><div>Bring a drifting agent back<span>One score, one real answer, one fix</span></div></button></li>
+        <li><button data-step="cleanup"><b>4</b><div>Retire what nobody needs<span>Safe by default, and you can undo it for 30 days</span></div></button></li>
+        <li><button data-step="approve"><b>5</b><div>Say yes from your phone<span>A risky refund run waits for a person</span></div></button></li>
+      </ol>
+      <div class="row2"><button data-step="reset">Start over</button><a href="app/">Open full screen ↗</a></div>
+    </div>
+  <div class="stage">
+    <div class="screen"><div class="vp" id="vp"><iframe id="proto" src="app/?embed=1" title="Agent Watch prototype" loading="lazy"></iframe></div></div>
+    <p class="hint">Everything in the prototype responds to a click. Try the buttons on each screen.</p>
+    <div class="poster"><picture><source media="(max-width:600px)" srcset="assets/screens/06-approve.jpg"><img src="assets/screens/01-overview.jpg" alt="" width="1440" height="900"></picture><a href="app/"><b>View prototype</b><span>Opens full screen</span></a></div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="sec" id="why" aria-labelledby="why-h">
+  <p class="kicker">Why it matters</p>
+  <h2 class="st" id="why-h">Companies are hiring AI agents faster than anyone can watch them</h2>
+  <p class="lead" style="font-style:italic">It's 9:14 on a Wednesday at a bank in Mumbai. A support agent, the software kind, gets an email from someone who sounds like an auditor. Twelve seconds later it has a file of 2,140 customer records ready to send. Without a guardrail, nothing would stop it. Meera, who answers for every agent in the bank, would find out from the news.</p>
+  <p class="lead">Teams can now set up an agent in an afternoon. Support has a few. So do payments, lending and HR. Each team built theirs in a different tool. The person held responsible for all of them often didn't build any of them. They can't see what the agents are doing, what they cost, or who owns them.</p>
+  <div class="stats">
+    <div class="stat"><b>2 in 3</b><p>tech leaders say they're held accountable for AI systems they don't fully control.</p></div>
+    <div class="stat"><b>11%</b><p>feel fully ready for AI agents at the scale they're heading to.</p></div>
+    <div class="stat"><b>97%</b><p>of organisations hit by an AI-related breach lacked proper access controls for their AI.</p></div>
+  </div>
+  <p class="src">Sources: <a href="https://newsroom.ibm.com/2026-06-08-new-ibm-study-finds-cios-and-ctos-face-growing-ai-control-gap-as-enterprise-deployment-scales" rel="noopener">IBM tech leader study, June 2026</a> · <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls" rel="noopener">IBM Cost of a Data Breach 2025</a> · <a href="https://www.dataiku.com/de/blog/agent-sprawl-compliance-liability" rel="noopener">Dataiku on agent sprawl</a> · <a href="https://www.peerspot.com/products/ibm-watsonx-orchestrate-pros-and-cons" rel="noopener">PeerSpot user reviews</a></p>
+</section>
+
+<section class="sec" id="who" aria-labelledby="who-h">
+  <p class="kicker">The user and the problem</p>
+  <h2 class="st" id="who-h">Designed for the person who answers for agents they didn't build</h2>
+  <div class="grid2">
+    <div class="card"><h3>Meera, 38</h3><p class="sub">AI operations lead · a large Indian retail bank (fictional) · Mumbai</p><ul><li>42 agents across support, payments, lending and HR, built by six teams</li><li>Gets asked "why did the bot say that?" every week, and needs a day to find out</li><li>Spends her day in meetings, so approvals reach her on her phone</li><li>Has to show the regulator a full list of agents and an audit trail</li></ul></div>
+    <div class="card"><h3>Also for</h3><p class="sub">Same gap, different seats</p><ul><li>Team managers asked to approve a risky agent action between meetings</li><li>Risk and compliance owners who need an inventory and a log</li><li>Agent builders who want to know when their agent slips</li></ul></div>
+  </div>
+  <p class="ps" style="margin-top:40px">“The people accountable for AI agents can't see what those agents are doing, so they hear about a mistake after customers do.”</p>
+  <div class="hmw">
+    <div>Give one clear view of every agent: what it's doing, how healthy it is, what it costs and who owns it?</div>
+    <div>Make an agent's steps readable by a person, so “why did it do that?” takes a minute, not a day?</div>
+    <div>Put a person in the loop at the right moment, so a risky action waits for a quick, informed yes, even on a phone?</div>
+  </div>
+</section>
+
+<section class="sec" id="solution" aria-labelledby="sol-h">
+  <p class="kicker">The solution</p>
+  <h2 class="st" id="sol-h">Six moments where a person needs to step in</h2>
+  <div class="feat"><img src="assets/screens/01-overview.jpg" alt="Overview: 42 agents live, 3 need you, 5 stopped this week, 72% of AI budget used, a weekly bar chart and a short Needs you list" width="1440" height="900" loading="lazy"><div><p class="num">01</p><h3>Is anything wrong?</h3><p>The overview answers one question. Four numbers, one chart and a short list of what needs Meera today. The rest is one click away.</p><p class="why">I kept the overview to four numbers. A dashboard you can read in five seconds gets opened every morning.</p></div></div>
+  <div class="feat"><img src="assets/screens/02-stopped.jpg" alt="Stopped page: Support agent tried to email 2,140 customer records outside the bank, the rule that caught it and what it prevented" width="1440" height="900" loading="lazy"><div><p class="num">02</p><h3>Stopped before it happened</h3><p>A guardrail catches the support agent before the file goes out. The page leads with what matters most, that nothing was sent. Then it shows what the agent tried, the rule that caught it, who owns the agent and what to do next.</p><p class="why">After a near miss, people need to know they're safe before they need the details.</p></div></div>
+  <div class="feat"><img src="assets/screens/03-run-trail.jpg" alt="Run trail: six steps in plain words, step five marked red where the agent tried to send the file" width="1440" height="900" loading="lazy"><div><p class="num">03</p><h3>Why did it do that?</h3><p>Every step the agent took, in plain words, with times. The step where it went wrong is marked. A likely cause and a suggested fix sit under it, and a person decides whether to apply the fix.</p><p class="why">I wrote the trail for the person who has to explain the incident to a customer or a regulator.</p></div></div>
+  <div class="feat"><img src="assets/screens/04-drift.jpg" alt="Guardrails: Loan FAQ agent at 88% on policy against a 95% target, what it said next to what policy v4 says" width="1440" height="900" loading="lazy"><div><p class="num">04</p><h3>Keep agents on policy</h3><p>The loan FAQ agent is still quoting a fee the bank dropped on 1 December. Agent Watch shows one score against a target, the wrong answer next to the right one, and a one-click fix.</p><p class="why">Seeing the wrong answer beside the policy makes the fix obvious, in a way a score alone can't.</p></div></div>
+  <div class="feat"><img src="assets/screens/05-clean-up.jpg" alt="Clean up: 7 agents could be retired, 3 pre-selected because nothing depends on them" width="1440" height="900" loading="lazy"><div><p class="num">05</p><h3>Retire what nobody needs</h3><p>Seven agents are idle, duplicated or replaced. The three that nothing depends on are ticked already. Retiring them switches off their access, tells their owners and keeps every log. Anything retired can come back for 30 days.</p><p class="why">Old agents still hold keys to real systems. Removing one should feel safe, or nobody will do it.</p></div></div>
+  <div class="feat ph"><img src="assets/screens/06-approve.jpg" alt="Phone: Refund agent wants to send 40 refunds worth 3.2 lakh rupees, usual is 8, with approve and pause buttons" width="780" height="1688" loading="lazy"><div><p class="num">06</p><h3>A yes or no from your phone</h3><p>The refund agent wants to send 40 refunds. On a usual day it sends 8. Meera sees why it paused, and a useful detail: 32 of the refunds come from one store. The safer choice is the main button.</p><p class="why">An approval is only as good as the context behind it. A bare “Approve?” teaches people to tap yes.</p></div></div>
+</section>
+
+<section class="sec" id="built" aria-labelledby="built-h">
+  <p class="kicker">The build</p>
+  <h2 class="st" id="built-h">A coded prototype for desktop, with the phone moments built in</h2>
+  <p class="lead">The desktop screens are above. On a phone, the same moments become three short screens: an approval, an alert and a daily digest. Below 600px wide, the prototype opens straight into the phone flow.</p>
+  <div class="shots p3">
+    <figure><img src="assets/screens/06-approve.jpg" alt="" width="780" height="1688" loading="lazy"><figcaption>Phone approval</figcaption></figure>
+    <figure><img src="assets/screens/07-phone-stopped.jpg" alt="" width="780" height="1688" loading="lazy"><figcaption>Stopped alert</figcaption></figure>
+    <figure><img src="assets/screens/08-digest.jpg" alt="" width="780" height="1688" loading="lazy"><figcaption>Daily digest</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="process" aria-labelledby="process-h">
+  <p class="kicker">The process</p>
+  <h2 class="st" id="process-h">From a gap in the research to a working prototype, one decision at a time</h2>
+  <div class="steps">
+    <div><b>Research</b><p>I read recent studies, breach reports and user reviews, then ranked three problems by how strong the evidence was.</p></div>
+    <div><b>Problem</b><p>I picked agent oversight over technician know-how and AI spend. It's the gap growing fastest, and it has a clear owner.</p></div>
+    <div><b>Wireframes</b><p>Low-fi desktop and phone flows for the overview, a stopped breach, drift, clean-up and approvals.</p></div>
+    <div><b>Prototype</b><p>Plain HTML, CSS and JavaScript in the style of Carbon, IBM's open-source design system, with IBM Plex type. No brand assets.</p></div>
+  </div>
+  <p class="ai">AI-assisted research and prototyping. I framed the problem, made the design calls and reviewed every screen.</p>
+  <details><summary>See the wireframes</summary><img class="wide" src="assets/wireframes.jpg" alt="Greyscale wireframes of five desktop screens and three phone screens" loading="lazy"></details>
+</section>
+
+<section class="sec" id="next" aria-labelledby="next-h">
+  <p class="kicker">What's next?</p>
+  <h2 class="st" id="next-h">Questions I'd take to real operations teams</h2>
+  <div class="grid2">
+    <div class="card"><h3>Things to test</h3><ul><li>Time from an agent going wrong to a person pausing it, before and after</li><li>Can a non-engineer explain a run from the trail alone?</li><li>Does showing context on approvals cut the number of "approve all" taps?</li></ul></div>
+    <div class="card"><h3>Improving the build</h3><ul><li>A builder's view: "your agent was stopped, here's why"</li><li>Agents that call other agents, shown as one connected trail</li><li>Accessibility pass on the charts and the phone approval flow</li></ul></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <p class="closing">Building design solutions to real-world problems</p>
+  <p style="margin:-12px 0 24px;color:rgba(250,247,242,.8)">I don't design screens. I translate experiences.</p>
+  <div class="links"><a href="mailto:samvijkum@gmail.com">Let's talk</a><a href="https://www.linkedin.com/in/callmesam" rel="noopener">LinkedIn</a><a href="assets/Samir_Vijay_Kumar_Resume.pdf">Resume</a></div>
+  <p class="also" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-16px 0 32px">Also see <a href="https://samir-vijay-kumar.github.io/pause-before-you-pay/" style="border:1px solid rgba(250,247,242,.4);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:14px">Concept: Pause before you Pay</a></p>
+  <small>Designed and built by Samir Vijay Kumar.</small>
+  <small>© 2026 Samir Vijay Kumar. All rights reserved.</small>
+  <small>Unofficial concept. Not affiliated with or endorsed by IBM. No IBM logos or brand assets are used. The interface follows IBM's public, open-source Carbon Design System and uses the open IBM Plex typeface. The bank, people, agents and numbers in the prototype are fictional.</small>
+</div></footer>
+<script>
+/* Agent Watch story page · Author: Samir Vijay Kumar */
+(function(){var f=document.getElementById("proto"),vp=document.getElementById("vp");
+function fit(){var s=vp.clientWidth/1280;f.style.transform="scale("+s+")"}
+addEventListener("resize",fit);fit();
+document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".tour ol button").forEach(function(x){x.removeAttribute("aria-current")});
+  if(b.closest("ol"))b.setAttribute("aria-current","true");
+  try{f.contentWindow.postMessage({aw:"go",step:b.dataset.step},location.origin)}catch(e){}
+  var r=vp.getBoundingClientRect();if(r.bottom>innerHeight||r.top<70)vp.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})})});
+})();
+</script>
+</body>
+</html>
